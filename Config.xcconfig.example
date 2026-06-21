@@ -1,0 +1,6 @@
+// Copy to Config.xcconfig and set your Apple Developer Team ID.
+// Find it at https://developer.apple.com/account → Membership → Team ID
+// Then in project.yml set: DEVELOPMENT_TEAM: $(DEVELOPMENT_TEAM)
+// Or set it directly in Xcode: Target → Signing & Capabilities → Team
+
+DEVELOPMENT_TEAM = YOUR_TEAM_ID_HERE

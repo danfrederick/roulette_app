@@ -1,0 +1,62 @@
+name: LocalDiscovery
+options:
+  bundleIdPrefix: com.localdiscovery
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  LocalDiscovery:
+    type: application
+    platform: iOS
+    sources:
+      - path: LocalDiscovery
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localdiscovery.app
+        INFOPLIST_KEY_CFBundleDisplayName: Local Discovery
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "We use your location to find nearby activities and events when you tap Find things near me."
+        INFOPLIST_KEY_NSCalendarsUsageDescription: "Add activities to your calendar so you don't forget."
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 0.1.0
+    entitlements:
+      path: LocalDiscovery/LocalDiscovery.entitlements
+      properties:
+        com.apple.developer.applesignin:
+          - Default
+
+  LocalDiscoveryTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LocalDiscoveryTests
+    dependencies:
+      - target: LocalDiscovery
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localdiscovery.app.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  LocalDiscovery:
+    build:
+      targets:
+        LocalDiscovery: all
+    test:
+      targets:
+        - LocalDiscoveryTests
+    run:
+      config: Debug
